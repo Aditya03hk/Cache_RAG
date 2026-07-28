@@ -1,0 +1,66 @@
+app:
+name: "Advanced Multi-Agent RAG Chatbot"
+version: "2.0.0"
+llm:
+provider: "openai"
+model: "gpt-4o"
+temperature: 0.2
+max_tokens: 4096
+timeout: 90
+streaming: true
+embedding:
+model: "text-embedding-3-small"
+dimension: 1536
+cache:
+  enabled: true
+  similarity_threshold: 0.8
+  max_cache_size: 5000
+  eviction_policy: "lru"
+  cache_dir: "./data/cache"
+  ttl_seconds: 86400
+ 
+vector_store:
+  type: "faiss"
+  index_path: "./data/vector_store"
+  top_k: 8
+  score_threshold: 0.65
+  rerank: true
+ 
+memory:
+  type: "sliding_window_summary"
+  max_messages: 20
+  summary_after: 10
+  persist: true
+  persist_dir: "./data/memory"
+ 
+agents:
+  router:
+    name: "RouterAgent"
+    description: "Routes queries to the appropriate agent pipeline"
+  retriever:
+    name: "RetrieverAgent"
+    description: "Retrieves and re-ranks relevant documents"
+    max_documents: 10
+  reasoner:
+    name: "ReasonerAgent"
+    description: "Synthesizes information with chain-of-thought"
+  coder:
+    name: "CoderAgent"
+    description: "Generates, explains, and debugs code"
+  responder:
+    name: "ResponderAgent"
+    description: "Generates final polished response"
+  critic:
+    name: "CriticAgent"
+    description: "Validates response quality and factual accuracy"
+    max_revisions: 2
+    quality_threshold: 0.8
+ 
+chunking:
+  chunk_size: 1000
+  chunk_overlap: 200
+  separator: "\n\n"
+ 
+logging:
+  level: "INFO"
+  format: "json"
